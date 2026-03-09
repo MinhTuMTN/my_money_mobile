@@ -2,6 +2,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:my_money/core/dto/category.dart';
 import 'package:my_money/core/dto/transaction.dart';
 import 'package:my_money/core/dto/user_profile.dart';
+import 'package:my_money/core/constants/app_constants.dart';
 
 class LocalStorageService {
   static const String transactionBoxName = 'transactions';
@@ -13,20 +14,15 @@ class LocalStorageService {
   late Box<UserProfile> _profileBox;
 
   Future<void> init() async {
-    if (!Hive.isAdapterRegistered(0)) {
-      Hive.registerAdapter(TransactionAdapter());
-    }
-    if (!Hive.isAdapterRegistered(1)) {
-      Hive.registerAdapter(CategoryAdapter());
-    }
-    if (!Hive.isAdapterRegistered(2)) {
-      Hive.registerAdapter(UserProfileAdapter());
-    }
+    // Register adapters before opening boxes
+    Hive.registerAdapter(CurrencyAdapter());
+    Hive.registerAdapter(TransactionAdapter());
+    Hive.registerAdapter(CategoryAdapter());
+    Hive.registerAdapter(UserProfileAdapter());
 
+    // Open boxes
     _transactionBox = await Hive.openBox<Transaction>(transactionBoxName);
-
     _categoryBox = await Hive.openBox<Category>(categoryBoxName);
-
     _profileBox = await Hive.openBox<UserProfile>(profileBoxName);
   }
 

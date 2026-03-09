@@ -8,7 +8,9 @@ import 'package:my_money/presentation/features/auth/view/login_screen.dart';
 import 'package:my_money/presentation/features/auth/view/register_screen.dart';
 import 'package:my_money/presentation/features/home/view/home_screen.dart';
 import 'package:my_money/presentation/features/main/view/main_screen.dart';
+import 'package:my_money/presentation/features/profile/view/edit_profile_screen.dart';
 import 'package:my_money/presentation/features/profile/view/profile_screen.dart';
+
 import 'package:my_money/presentation/features/splash/view/splash_screen.dart';
 import 'package:my_money/presentation/features/statistic/view/statistic_screen.dart';
 import 'package:my_money/presentation/features/transaction/view/add_expense_screen.dart';
@@ -76,6 +78,10 @@ class AppRouter {
               GoRoute(
                 path: RouteName.PROFILE_SCREEN,
                 builder: (context, state) => const ProfileScreen(),
+              ),
+              GoRoute(
+                path: RouteName.EDIT_PROFILE_SCREEN,
+                builder: (context, state) => const EditProfileScreen(),
               ),
             ],
           ),

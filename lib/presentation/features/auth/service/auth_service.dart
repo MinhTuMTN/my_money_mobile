@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart' as dio;
 import 'package:flutter/material.dart';
 import 'package:my_money/core/dto/user_profile.dart';
 
@@ -110,6 +111,40 @@ class AuthService extends ChangeNotifier {
       }
     } catch (e) {
       return 'Failed to fetch user profile.';
+    }
+  }
+
+  Future<String?> updateProfile({
+    String? firstName,
+    String? lastName,
+    String? phoneNumber,
+    String? gender,
+    DateTime? dateOfBirth,
+    String? avatarUrl,
+  }) async {
+    try {
+      final formData = dio.FormData.fromMap({
+        if (firstName != null) 'firstName': firstName,
+        if (lastName != null) 'lastName': lastName,
+        if (phoneNumber != null) 'phoneNumber': phoneNumber,
+        if (gender != null) 'gender': gender,
+        if (dateOfBirth != null) 'dateOfBirth': dateOfBirth.toIso8601String(),
+        if (avatarUrl != null) 'avatarUrl': avatarUrl,
+      });
+
+      final response = await _apiService.patch('/profile', data: formData);
+
+      if (response.statusCode == 200) {
+        final profileData = response.data['data'];
+        _userProfile = UserProfile.fromJson(profileData);
+        await _localStorageService.saveUserProfile(_userProfile!);
+        notifyListeners();
+        return null;
+      } else {
+        return response.data['message'] ?? 'Failed to update profile.';
+      }
+    } catch (e) {
+      return 'An error occurred while updating profile.';
     }
   }
 }

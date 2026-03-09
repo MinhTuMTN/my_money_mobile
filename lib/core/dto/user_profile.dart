@@ -1,4 +1,5 @@
 import 'package:hive/hive.dart';
+import 'package:my_money/core/constants/app_constants.dart';
 
 part 'user_profile.g.dart';
 
@@ -20,6 +21,11 @@ class UserProfile {
   final DateTime? dateOfBirth;
   @HiveField(7)
   final String? avatarUrl;
+  @HiveField(8)
+  final Currency? currency;
+
+  @HiveField(9)
+  final String? createdAt;
 
   UserProfile({
     required this.userId,
@@ -30,6 +36,8 @@ class UserProfile {
     required this.gender,
     this.dateOfBirth,
     this.avatarUrl,
+    this.currency = Currency.VND,
+    this.createdAt,
   });
 
   factory UserProfile.fromJson(Map<String, dynamic> json) {
@@ -44,6 +52,8 @@ class UserProfile {
           ? DateTime.parse(json['dateOfBirth'])
           : null,
       avatarUrl: json['avatarUrl'],
+      currency: Currency.fromString(json['currency']),
+      createdAt: json['createdAt'],
     );
   }
 
@@ -57,6 +67,8 @@ class UserProfile {
       'gender': gender,
       'dateOfBirth': dateOfBirth?.toIso8601String(),
       'avatarUrl': avatarUrl,
+      'currency': currency?.name,
+      'createdAt': createdAt,
     };
   }
 }

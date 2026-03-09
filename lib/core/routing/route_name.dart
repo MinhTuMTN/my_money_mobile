@@ -7,4 +7,5 @@ class RouteName {
   static const PROFILE_SCREEN = '/profile';
   static const STATISTIC_SCREEN = '/statistic';
   static const ADD_EXPENSE_SCREEN = '/add-expense';
+  static const EDIT_PROFILE_SCREEN = '/edit-profile';
 }

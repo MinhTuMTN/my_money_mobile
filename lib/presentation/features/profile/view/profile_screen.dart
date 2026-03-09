@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:my_money/core/routing/route_name.dart';
 import 'package:my_money/core/theme/app_colors.dart';
 import 'package:my_money/presentation/features/auth/service/auth_service.dart';
 import 'package:provider/provider.dart';
@@ -8,6 +10,10 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final userProfile = context.watch<AuthService>().userProfile;
+    final currencyText =
+        "${userProfile?.currency?.code ?? 'VND'} (${userProfile?.currency?.symbol ?? 'đ'})";
+
     return Scaffold(
       backgroundColor: AppColors.scaffoldBackground,
       appBar: AppBar(
@@ -44,7 +50,7 @@ class ProfileScreen extends StatelessWidget {
                   iconColor: const Color(0xFF1DB65A),
                   iconBgColor: const Color(0xFFE8F5E9),
                   title: "Currency",
-                  trailingText: "USD (\$)",
+                  trailingText: currencyText,
                   onTap: () {},
                 ),
                 _SettingsTile(
@@ -287,7 +293,7 @@ class _ProfileHeader extends StatelessWidget {
         ),
         const SizedBox(height: 20),
         ElevatedButton(
-          onPressed: () {},
+          onPressed: () => context.push(RouteName.EDIT_PROFILE_SCREEN),
           style: ElevatedButton.styleFrom(
             backgroundColor: const Color(0xFF1DB65A),
             foregroundColor: Colors.white,
@@ -313,6 +319,17 @@ class _StatsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final userProfile = context.watch<AuthService>().userProfile;
+    String memberSince = "N/A";
+    if (userProfile?.createdAt != null) {
+      try {
+        final date = DateTime.parse(userProfile!.createdAt!);
+        memberSince = date.year.toString();
+      } catch (e) {
+        memberSince = "N/A";
+      }
+    }
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
@@ -321,7 +338,7 @@ class _StatsRow extends StatelessWidget {
             child: _buildStatCard(
               context,
               icon: Icons.calendar_today_rounded,
-              value: "2023",
+              value: memberSince,
               label: "MEMBER SINCE",
             ),
           ),

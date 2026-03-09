@@ -25,13 +25,15 @@ class UserProfileAdapter extends TypeAdapter<UserProfile> {
       gender: fields[5] as String,
       dateOfBirth: fields[6] as DateTime?,
       avatarUrl: fields[7] as String?,
+      currency: fields[8] as Currency?,
+      createdAt: fields[9] as String?,
     );
   }
 
   @override
   void write(BinaryWriter writer, UserProfile obj) {
     writer
-      ..writeByte(8)
+      ..writeByte(10)
       ..writeByte(0)
       ..write(obj.userId)
       ..writeByte(1)
@@ -47,7 +49,11 @@ class UserProfileAdapter extends TypeAdapter<UserProfile> {
       ..writeByte(6)
       ..write(obj.dateOfBirth)
       ..writeByte(7)
-      ..write(obj.avatarUrl);
+      ..write(obj.avatarUrl)
+      ..writeByte(8)
+      ..write(obj.currency)
+      ..writeByte(9)
+      ..write(obj.createdAt);
   }
 
   @override
